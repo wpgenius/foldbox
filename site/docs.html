@@ -103,7 +103,7 @@ Foldbox.open( items, options );</code></pre></div>
 		{ src: 'photo-1.jpg', thumb: 'photo-1-thumb.jpg', alt: 'Beach', caption: '&lt;h4&gt;Beach&lt;/h4&gt;&lt;p&gt;Summer 2026&lt;/p&gt;' },
 		{ src: 'clip.mp4', poster: 'clip.jpg', thumb: 'clip-thumb.jpg' },
 		{ src: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ' },
-		{ src: 'https://vimeo.com/76979871', thumb: 'vimeo-thumb.jpg' },
+		{ src: 'https://vimeo.com/1084537', thumb: 'vimeo-thumb.jpg' },
 	],
 	{ index: 0, origin: document.querySelector( '#cover' ) }
 );</code></pre></div>
@@ -399,11 +399,14 @@ npm run build</code></pre></div>
 <script>
 	( function () {
 		const btn = document.getElementById( 'sepia-demo' );
-		const pic = function ( id ) {
-			return { src: 'https://picsum.photos/id/' + id + '/1600/1067', thumb: 'https://picsum.photos/id/' + id + '/200/200' };
-		};
+		// Photos: WordPress Photo Directory, CC0.
+		const items = [
+			{ src: 'https://pd.w.org/2026/11/8786b012cc1e52612.70578509-1024x768.jpeg', thumb: 'https://pd.w.org/2026/11/8786b012cc1e52612.70578509-150x150.jpeg', alt: 'Red roses' },
+			{ src: 'https://pd.w.org/2026/11/1346b0032eca273b8.21705644-1024x768.jpg', thumb: 'https://pd.w.org/2026/11/1346b0032eca273b8.21705644-150x150.jpg', alt: 'Passion flower' },
+			{ src: 'https://pd.w.org/2026/11/1986b02efc56ace46.67454118-1024x768.jpg', thumb: 'https://pd.w.org/2026/11/1986b02efc56ace46.67454118-150x150.jpg', alt: 'Ixora' },
+		];
 		btn.addEventListener( 'click', function () {
-			Foldbox.open( [ pic( 1015 ), pic( 1016 ), pic( 1018 ) ], { className: 'my-sepia', origin: btn } );
+			Foldbox.open( items, { className: 'my-sepia', origin: btn } );
 		} );
 	} )();
 </script>

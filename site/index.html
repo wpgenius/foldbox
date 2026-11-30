@@ -73,9 +73,11 @@
 				</div>
 				<div class="chips" id="album-filters" role="group" aria-label="Filter albums">
 					<button type="button" aria-pressed="true" data-filter="*">All</button>
+					<button type="button" aria-pressed="false" data-filter="wildlife">Wildlife</button>
 					<button type="button" aria-pressed="false" data-filter="nature">Nature</button>
-					<button type="button" aria-pressed="false" data-filter="city">City</button>
-					<button type="button" aria-pressed="false" data-filter="video">Video</button>
+					<button type="button" aria-pressed="false" data-filter="travel">Travel</button>
+					<button type="button" aria-pressed="false" data-filter="wedding">Wedding</button>
+					<button type="button" aria-pressed="false" data-filter="food">Food</button>
 				</div>
 				<div class="album-grid" id="album-grid"></div>
 			</div>
@@ -94,11 +96,11 @@
 					<p>Ordinary <code>&lt;a href&gt;</code> links become a gallery with <code>Foldbox.bind()</code>. This one uses the fade animation.</p>
 				</div>
 				<div class="media-row" id="bind-demo">
-					<a href="https://picsum.photos/id/1035/1600/1067" data-caption="Waterfall"><img loading="lazy" src="https://picsum.photos/id/1035/300/300" width="300" height="300" alt="Waterfall"></a>
-					<a href="https://picsum.photos/id/1039/1600/1067" data-caption="Falls"><img loading="lazy" src="https://picsum.photos/id/1039/300/300" width="300" height="300" alt="Falls"></a>
-					<a href="https://picsum.photos/id/1041/1600/1067" data-caption="Old town"><img loading="lazy" src="https://picsum.photos/id/1041/300/300" width="300" height="300" alt="Old town"></a>
-					<a href="https://picsum.photos/id/1042/1600/1067" data-caption="Bicycle"><img loading="lazy" src="https://picsum.photos/id/1042/300/300" width="300" height="300" alt="Bicycle"></a>
-					<a href="https://picsum.photos/id/1053/1600/1067" data-caption="Dunes"><img loading="lazy" src="https://picsum.photos/id/1053/300/300" width="300" height="300" alt="Dunes"></a>
+					<a href="https://pd.w.org/2026/11/7026ae7fc09f2c982.65117447-1024x768.jpeg" data-caption="Waterfall panorama · jose3001"><img loading="lazy" src="https://pd.w.org/2026/11/7026ae7fc09f2c982.65117447-300x225.jpeg" width="300" height="300" alt="Waterfall panorama"></a>
+					<a href="https://pd.w.org/2026/11/7366aefb9207240e7.88669856-1024x768.jpg" data-caption="Bajos del Toro falls · dangrijal"><img loading="lazy" src="https://pd.w.org/2026/11/7366aefb9207240e7.88669856-300x225.jpg" width="300" height="300" alt="Bajos del Toro falls"></a>
+					<a href="https://pd.w.org/2026/11/8716afd0247d808f6.16998440-1024x768.jpg" data-caption="Jungle waterfall · jbarquero90228"><img loading="lazy" src="https://pd.w.org/2026/11/8716afd0247d808f6.16998440-300x225.jpg" width="300" height="300" alt="Jungle waterfall"></a>
+					<a href="https://pd.w.org/2026/11/4966b0511b24c8d06.37482136-1024x768.jpg" data-caption="Forest path · Jessica Brenes"><img loading="lazy" src="https://pd.w.org/2026/11/4966b0511b24c8d06.37482136-300x225.jpg" width="300" height="300" alt="Forest path"></a>
+					<a href="https://pd.w.org/2026/11/1186b04da90d3ecf2.34924740-1024x768.jpeg" data-caption="Green ridges · Francisco Mora"><img loading="lazy" src="https://pd.w.org/2026/11/1186b04da90d3ecf2.34924740-300x225.jpeg" width="300" height="300" alt="Green ridges"></a>
 				</div>
 				<div class="code" data-lang="html"><pre><code>&lt;div id="gallery"&gt;
 	&lt;a href="large-1.jpg" data-caption="Waterfall"&gt;&lt;img src="small-1.jpg" alt="Waterfall"&gt;&lt;/a&gt;
@@ -307,6 +309,7 @@ import 'foldbox/dist/foldbox.min.css';</code></pre></div>
 <footer class="site-footer">
 	<div class="wrap">
 		<span>Foldbox <span data-version="v"></span> · MIT licence · © WPGenius</span>
+		<span>Photos: <a href="https://wordpress.org/photos/">WordPress Photo Directory</a> (CC0) · Films: <a href="https://studio.blender.org/">Blender Studio</a> (CC BY) · <a href="https://github.com/wpgenius/foldbox#photo-and-video-credits">Credits</a></span>
 		<nav aria-label="Footer">
 			<a href="docs.html">Docs</a>
 			<a href="https://github.com/wpgenius/foldbox">GitHub</a>
@@ -318,6 +321,7 @@ import 'foldbox/dist/foldbox.min.css';</code></pre></div>
 
 <script src="dist/foldbox.min.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/photos.js"></script>
 <script src="assets/demos.js"></script>
 </body>
 </html>
