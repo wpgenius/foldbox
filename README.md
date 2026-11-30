@@ -62,7 +62,7 @@ const items = [
 	{ src: 'beach.jpg', thumb: 'beach-thumb.jpg', alt: 'Beach', caption: 'Summer 2026' },
 	{ src: 'clip.mp4', poster: 'clip.jpg' },
 	{ src: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ' },
-	{ src: 'https://vimeo.com/76979871', thumb: 'vimeo-thumb.jpg' },
+	{ src: 'https://vimeo.com/1084537', thumb: 'vimeo-thumb.jpg' },
 ];
 
 button.addEventListener( 'click', () => {

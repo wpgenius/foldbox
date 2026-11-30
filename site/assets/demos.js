@@ -32,7 +32,7 @@
 			caption: '<strong>YouTube</strong> · loads when you press play',
 		},
 		vimeo: {
-			src: 'https://vimeo.com/76979871',
+			src: 'https://vimeo.com/1084537',
 			thumb: pic( 180, 200, 200 ),
 			poster: pic( 180, 1200, 800 ),
 			caption: '<strong>Vimeo</strong> · loads when you press play',
