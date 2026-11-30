@@ -151,6 +151,46 @@ Open `demo/index.html` (development demo, uses `src/`) or `_site/index.html` (th
 
 Releases are automatic. When a change to `src/` is merged into `main`, the release workflow bumps the version, rebuilds `dist/`, writes the `CHANGELOG.md` entry, publishes a GitHub release with the minified files and publishes the package to npm. To publish an existing release to npm again, run the **Publish to npm** workflow with its tag. The website in `site/` is published to GitHub Pages when it changes and after every release, so the demos always use the latest version.
 
+## Photo and video credits
+
+The demos on the website and in `demo/` use photos from the [WordPress Photo Directory](https://wordpress.org/photos/), shared under [CC0](https://wordpress.org/photos/license/). Thank you to the photographers:
+
+- [Antonio López Chacón](https://wordpress.org/photos/author/alopcha/): Birds
+- [Brandon Zhang](https://wordpress.org/photos/author/heybran/): Birds
+- [Mutebi Ivan Junior](https://wordpress.org/photos/author/mutebiivanjunior/): Big animals
+- [RawKreative](https://wordpress.org/photos/author/rawkreative/): Big animals
+- [Sujata Paul](https://wordpress.org/photos/author/sujatapaul007/): Big animals
+- [jose3001](https://wordpress.org/photos/author/jose3001/): Waterfalls & forests
+- [dangrijal](https://wordpress.org/photos/author/dangrijal/): Waterfalls & forests
+- [jbarquero90228](https://wordpress.org/photos/author/jbarquero90228/): Waterfalls & forests, Beaches & sunsets
+- [Jessica Brenes](https://wordpress.org/photos/author/jessicabs4/): Waterfalls & forests, Flowers
+- [Mohithcharan V](https://wordpress.org/photos/author/mohithcharan/): Flowers
+- [Tawhid Sadman](https://wordpress.org/photos/author/sadmantawhed/): Flowers
+- [jdaraya](https://wordpress.org/photos/author/jdaraya/): Mountains & lakes
+- [xbullscm](https://wordpress.org/photos/author/xbullscm/): Mountains & lakes
+- [vvega27](https://wordpress.org/photos/author/vvega27/): Mountains & lakes
+- [Francisco Mora](https://wordpress.org/photos/author/famora/): Mountains & lakes
+- [mhernandez10314](https://wordpress.org/photos/author/mhernandez10314/): Beaches & sunsets
+- [Keily Nuñez Chaves](https://wordpress.org/photos/author/keilynunezchaves/): Beaches & sunsets
+- [Makarand Mane](https://wordpress.org/photos/author/mkrndmane/): Ceremony
+- [Anis](https://wordpress.org/photos/author/anish29/): Ceremony, Celebrations
+- [Sharankrishna VP](https://wordpress.org/photos/author/sharankrishna/): Celebrations
+- [Bibek KC](https://wordpress.org/photos/author/bibekkc/): Celebrations
+- [Javier Salinas](https://wordpress.org/photos/author/javisalinas/): Celebrations
+- [Snehal Kashid](https://wordpress.org/photos/author/snehal5774/): Indian flavours
+- [Tilak Bahadur Karki](https://wordpress.org/photos/author/roshanjung26/): Indian flavours
+- [Vishnu Chandra](https://wordpress.org/photos/author/vishnuchandra/): Indian flavours
+- [Bigul Malayi](https://wordpress.org/photos/author/mbigul/): Indian flavours
+- [David Plaza](https://wordpress.org/photos/author/dsl2020/): Bistro plates
+- [Joan Namunina](https://wordpress.org/photos/author/jojo256/): Bistro plates
+- [Swetha B Chandran](https://wordpress.org/photos/author/swethabc9/): Bistro plates
+- [Alina Kakshapati](https://wordpress.org/photos/author/aleenak19/): Bistro plates
+
+Videos in the demos:
+
+- Blender open movies by the [Blender Foundation / Blender Studio](https://studio.blender.org/), Creative Commons Attribution, embedded from their official channels: *Big Buck Bunny* (Vimeo), *Spring*, *Sintel* and *Coffee Run* (YouTube).
+- [Anna's hummingbird (Calypte anna) in the rain](https://commons.wikimedia.org/wiki/File:Anna%27s_hummingbird_(Calypte_anna)_in_the_rain.webm) by Love Star Production, CC0, via Wikimedia Commons (the MP4 example, a trimmed copy hosted in the Coverfold repository).
+
 ## Licence
 
 [MIT](LICENSE) © WPGenius

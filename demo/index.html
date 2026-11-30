@@ -43,44 +43,34 @@
 
 	<div class="filters" id="filters">
 		<button type="button" class="is-active" data-filter="*">All</button>
+		<button type="button" data-filter=".wildlife">Wildlife</button>
 		<button type="button" data-filter=".nature">Nature</button>
-		<button type="button" data-filter=".city">City</button>
-		<button type="button" data-filter=".video">Video</button>
+		<button type="button" data-filter=".travel">Travel</button>
+		<button type="button" data-filter=".wedding">Wedding</button>
+		<button type="button" data-filter=".food">Food</button>
 	</div>
 	<div class="grid" id="grid"></div>
 
 	<h2>Plain links with <code>Foldbox.bind()</code></h2>
 	<div class="links" id="links">
-		<a href="https://picsum.photos/id/1015/1600/1067" data-caption="River valley"><img src="https://picsum.photos/id/1015/300/300" alt="River valley"></a>
-		<a href="https://picsum.photos/id/1016/1600/1067" data-caption="Canyon"><img src="https://picsum.photos/id/1016/300/300" alt="Canyon"></a>
-		<a href="https://picsum.photos/id/1018/1600/1067" data-caption="Mountains"><img src="https://picsum.photos/id/1018/300/300" alt="Mountains"></a>
-		<a href="https://picsum.photos/id/1019/1600/1067" data-caption="Coast"><img src="https://picsum.photos/id/1019/300/300" alt="Coast"></a>
+		<a href="https://pd.w.org/2026/11/3966af4b78e7ec6d1.39351608-1024x768.jpg" data-caption="Lake Garda · xbullscm"><img src="https://pd.w.org/2026/11/3966af4b78e7ec6d1.39351608-300x225.jpg" alt="Lake Garda"></a>
+		<a href="https://pd.w.org/2026/11/3236afbb5b21a1517.86731526-1024x768.jpeg" data-caption="Island cove · Keily Nuñez Chaves"><img src="https://pd.w.org/2026/11/3236afbb5b21a1517.86731526-300x225.jpeg" alt="Island cove"></a>
+		<a href="https://pd.w.org/2026/11/7926afe5f4a725f84.05920433-1024x767.jpg" data-caption="Evening glow · jbarquero90228"><img src="https://pd.w.org/2026/11/7926afe5f4a725f84.05920433-300x225.jpg" alt="Evening glow"></a>
+		<a href="https://pd.w.org/2026/11/6876affe43f1ef155.02640324-1024x461.jpg" data-caption="Alps over the lake · jdaraya"><img src="https://pd.w.org/2026/11/6876affe43f1ef155.02640324-300x135.jpg" alt="Alps over the lake"></a>
 	</div>
 </main>
 
 <script src="../src/foldbox.js"></script>
+<script src="../site/assets/photos.js"></script>
 <script>
-	const photo = function ( id, title ) {
-		return {
-			src: 'https://picsum.photos/id/' + id + '/1600/1067',
-			thumb: 'https://picsum.photos/id/' + id + '/200/200',
-			alt: title,
-			caption: '<h4>' + title + '</h4><p>Photo ' + id + '</p>',
-		};
-	};
-	const albums = [
-		{ title: 'Forest walk', cat: 'nature', cover: 1043, items: [ photo( 1043, 'Forest' ), photo( 1044, 'Lake' ), photo( 1047, 'Bridge' ), photo( 1050, 'Waves' ) ] },
-		{ title: 'Downtown', cat: 'city', cover: 1067, items: [ photo( 1067, 'Skyline' ), photo( 1076, 'Street' ), photo( 1078, 'Market' ) ] },
-		{ title: 'Mixed media', cat: 'video', cover: 1080, items: [
-			photo( 1080, 'Strawberries' ),
-			{ src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', thumb: 'https://picsum.photos/id/152/200/200', caption: '<h4>MP4 video</h4>' },
-			{ src: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ', caption: '<h4>YouTube</h4>' },
-			{ src: 'https://vimeo.com/1084537', thumb: 'https://picsum.photos/id/180/200/200', caption: '<h4>Vimeo</h4>' },
-		] },
-		{ title: 'Mountains', cat: 'nature', cover: 1036, items: [ photo( 1036, 'Peak' ), photo( 1039, 'Falls' ) ] },
-		{ title: 'Night city', cat: 'city', cover: 1033, items: [ photo( 1033, 'Lights' ), photo( 1031, 'Tower' ) ] },
-		{ title: 'Single photo', cat: 'nature', cover: 1025, items: [ photo( 1025, 'Pug' ) ] },
-	];
+	// Photos and videos shared with the home page demos (site/assets/photos.js).
+	const albums = FoldboxDemo.albums.map( function ( album ) {
+		const items = album.photos.map( FoldboxDemo.item );
+		if ( album.video ) {
+			items.push( album.video );
+		}
+		return { title: album.title, cat: album.cat, cover: album.photos[ 0 ].large, items: items };
+	} );
 
 	let theme = 'dark';
 
@@ -88,7 +78,8 @@
 	albums.forEach( function ( album ) {
 		const card = document.createElement( 'div' );
 		card.className = 'card ' + album.cat;
-		card.innerHTML = '<button type="button"><img src="https://picsum.photos/id/' + album.cover + '/600/400" alt=""><span></span></button>';
+		card.innerHTML = '<button type="button"><img alt=""><span></span></button>';
+		card.querySelector( 'img' ).src = album.cover;
 		card.querySelector( 'span' ).textContent = album.title + ' (' + album.items.length + ')';
 		card.querySelector( 'button' ).addEventListener( 'click', function () {
 			Foldbox.open( album.items, { origin: card.querySelector( 'img' ), download: true, theme: theme } );
