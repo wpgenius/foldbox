@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.2 – 2026-11-30
+
+### Changes
+- Enter or Space on a video slide closes the gallery instead of playing (#120)
+- Pages deploy fails when the artifact isn't listed yet (#118)
+
 ## 1.4.1 – 2026-11-26
 
 ### Changes
