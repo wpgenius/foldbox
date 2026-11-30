@@ -380,7 +380,7 @@
 				self.root.classList.add( 'is-open' );
 				self.zoomFromOrigin();
 			} );
-			this.buttons.close.focus( { preventScroll: true } );
+			( this.playButton() || this.buttons.close ).focus( { preventScroll: true } );
 
 			if ( this.options.slideshow && this.options.slideshowAutostart ) {
 				this.play();
@@ -667,7 +667,14 @@
 					self.load( i );
 				}
 			} );
-			if ( hadFocus ) {
+			// On a YouTube or Vimeo slide, Enter or Space should play the video,
+			// not press Close. Move focus to its play button when focus isn't on
+			// a control the visitor chose (such as Next).
+			const play = this.playButton();
+			const active = document.activeElement;
+			if ( play && this.isOpen && ( hadFocus || active === this.root || active === this.buttons.close ) ) {
+				play.focus( { preventScroll: true } );
+			} else if ( hadFocus ) {
 				this.root.focus( { preventScroll: true } );
 			}
 
@@ -880,6 +887,12 @@
 			}
 			poster.appendChild( el( 'span', 'foldbox__play-icon' ) );
 			slide.appendChild( poster );
+		},
+
+		// The current slide's "Play video" button (YouTube and Vimeo), or null.
+		playButton() {
+			const slide = this.slides[ this.index ];
+			return slide ? slide.querySelector( '.foldbox__play' ) : null;
 		},
 
 		embedUrl( item ) {

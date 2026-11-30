@@ -444,6 +444,53 @@ test.describe( 'videos', () => {
 		await expect( page.getByRole( 'button', { name: 'Play video' } ) ).toBeVisible();
 	} );
 
+	test( 'Enter on a gallery that opens at a video plays it', async ( { page } ) => {
+		await page.evaluate( () => {
+			const box = document.createElement( 'div' );
+			box.id = 'videos';
+			box.innerHTML = '<a href="https://youtu.be/dQw4w9WgXcQ">Clip</a><a href="images/photo-1.svg">Photo</a>';
+			document.body.appendChild( box );
+			Foldbox.bind( box, { speed: 0 } );
+		} );
+		await page.getByRole( 'link', { name: 'Clip' } ).focus();
+		await page.keyboard.press( 'Enter' );
+		await expect( page.getByRole( 'button', { name: 'Play video' } ) ).toBeFocused();
+		await page.keyboard.press( 'Enter' );
+		await expect( page.locator( '.foldbox__iframe' ) ).toHaveCount( 1 );
+		await expect( dialog( page ) ).toBeVisible();
+		// Escape still closes, and focus goes back to the link.
+		await page.locator( '.foldbox__btn--close' ).focus();
+		await page.keyboard.press( 'Escape' );
+		await expect( dialog( page ) ).toHaveCount( 0 );
+		await expect( page.getByRole( 'link', { name: 'Clip' } ) ).toBeFocused();
+	} );
+
+	test( 'arrowing onto a video moves focus to Play, and Space plays it', async ( { page } ) => {
+		await page.evaluate( () =>
+			Foldbox.open( [ 'images/photo-1.svg', 'https://vimeo.com/123456789', 'images/photo-2.svg' ], { speed: 0 } )
+		);
+		await expect( page.getByRole( 'button', { name: 'Close' } ) ).toBeFocused();
+		await page.keyboard.press( 'ArrowRight' );
+		await expect( page.getByRole( 'button', { name: 'Play video' } ) ).toBeFocused();
+		// The arrows keep navigating from the play button.
+		await page.keyboard.press( 'ArrowRight' );
+		await expect( counter( page ) ).toHaveText( '3 / 3' );
+		await page.keyboard.press( 'ArrowLeft' );
+		await expect( page.getByRole( 'button', { name: 'Play video' } ) ).toBeFocused();
+		await page.keyboard.press( 'Space' );
+		await expect( page.locator( '.foldbox__iframe' ) ).toHaveCount( 1 );
+		await expect( dialog( page ) ).toBeVisible();
+	} );
+
+	test( 'the Next button keeps focus when it leads to a video', async ( { page } ) => {
+		await page.evaluate( () => Foldbox.open( [ 'images/photo-1.svg', 'https://youtu.be/dQw4w9WgXcQ' ], { speed: 0 } ) );
+		const next = page.getByRole( 'button', { name: 'Next' } );
+		await next.focus();
+		await page.keyboard.press( 'Enter' );
+		await expect( counter( page ) ).toHaveText( '2 / 2' );
+		await expect( next ).toBeFocused();
+	} );
+
 	test( 'video files get a video element with every source', async ( { page } ) => {
 		await page.evaluate( () =>
 			Foldbox.open( [ { sources: [ { src: 'clip.webm', type: 'video/webm' }, { src: 'clip.mp4', type: 'video/mp4' } ], poster: 'images/photo-1.svg' } ] )
