@@ -111,6 +111,12 @@ test( 'numeric options fall back to the defaults', () => {
 	assert.deepEqual( options( { speed: '0', slideshowInterval: ' 2500 ', maxZoom: 1 } ), { speed: 0, slideshowInterval: 2500, maxZoom: 1 } );
 } );
 
+test( 'captions are text unless htmlCaptions is turned on', () => {
+	assert.equal( Foldbox.defaults.htmlCaptions, false );
+	assert.equal( new Foldbox.Lightbox( [] ).options.htmlCaptions, false );
+	assert.equal( new Foldbox.Lightbox( [], { htmlCaptions: true } ).options.htmlCaptions, true );
+} );
+
 test( 'wrong items throw a TypeError', () => {
 	for ( const items of [ 'photo.jpg', null, undefined, {}, 5 ] ) {
 		assert.throws( () => new Foldbox.Lightbox( items ), TypeError, String( items ) );

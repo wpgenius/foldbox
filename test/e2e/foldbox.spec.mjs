@@ -539,18 +539,36 @@ test.describe( 'options', () => {
 		await expect( page.locator( '.foldbox__thumb' ).nth( 1 ) ).toHaveAttribute( 'aria-label', '2 von 2 (2/2)' );
 	} );
 
-	test( 'bind() shows captions as text, open() as HTML unless turned off', async ( { page } ) => {
+	test( 'captions are text by default, HTML only when turned on', async ( { page } ) => {
 		await page.goto( '/' );
 		// Closed galleries fade out for a moment; look at the open one.
 		const caption = page.locator( '.foldbox:not(.is-closing) .foldbox__caption' );
-		await page.evaluate( () => document.querySelector( '#gallery a' ).setAttribute( 'data-caption', '<b>bold</b>' ) );
-		await page.getByRole( 'link', { name: 'Photo one' } ).click();
-		await expect( caption ).toHaveText( '<b>bold</b>' );
-		await page.keyboard.press( 'Escape' );
-		await page.evaluate( () => Foldbox.open( [ { src: 'images/photo-1.svg', caption: '<b>bold</b>' } ] ) );
+		const unsafe = '<b>bold</b><img src=x onerror="window.hacked=1">';
+		const show = async ( text, options ) => {
+			await page.evaluate( () => Foldbox.close() );
+			await page.evaluate( ( [ c, o ] ) => Foldbox.open( [ { src: 'images/photo-1.svg', caption: c } ], o ), [ text, options ] );
+		};
+
+		// open(): text by default, so markup (and scripts in it) never runs.
+		await show( unsafe, undefined );
+		await expect( caption ).toHaveText( unsafe );
+		await expect( caption.locator( 'b, img' ) ).toHaveCount( 0 );
+		await page.evaluate( () => new Promise( ( r ) => setTimeout( r, 200 ) ) );
+		expect( await page.evaluate( () => window.hacked ) ).toBeUndefined();
+
+		// htmlCaptions: true inserts HTML.
+		await show( '<b>bold</b>', { htmlCaptions: true } );
+		await expect( caption.locator( 'b' ) ).toHaveText( 'bold' );
+
+		// A page-wide default turns HTML on for open()...
+		await page.evaluate( () => ( Foldbox.defaults.htmlCaptions = true ) );
+		await show( '<b>bold</b>', undefined );
 		await expect( caption.locator( 'b' ) ).toHaveText( 'bold' );
 		await page.evaluate( () => Foldbox.close() );
-		await page.evaluate( () => Foldbox.open( [ { src: 'images/photo-1.svg', caption: '<b>bold</b>' } ], { htmlCaptions: false } ) );
+
+		// ...but bind() keeps markup captions as text unless its own options say so.
+		await page.evaluate( () => document.querySelector( '#gallery a' ).setAttribute( 'data-caption', '<b>bold</b>' ) );
+		await page.getByRole( 'link', { name: 'Photo one' } ).click();
 		await expect( caption ).toHaveText( '<b>bold</b>' );
 	} );
 

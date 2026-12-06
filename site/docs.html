@@ -79,9 +79,9 @@
 
 		<h2 id="install">Install</h2>
 		<p>Foldbox is one CSS file and one JavaScript file with no dependencies. Load them from jsDelivr:</p>
-		<div class="code" data-lang="html"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wpgenius/foldbox@1/dist/foldbox.min.css"&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/wpgenius/foldbox@1/dist/foldbox.min.js"&gt;&lt;/script&gt;</code></pre></div>
-		<p><code>@1</code> follows the latest 1.x release; pin an exact version such as <code>@<span data-version></span></code> in production. Or download <code>foldbox.min.js</code> and <code>foldbox.min.css</code> from the <a href="https://github.com/wpgenius/foldbox/releases/latest">latest release</a> and host them yourself. The readable sources are in <a href="https://github.com/wpgenius/foldbox/tree/main/src"><code>src/</code></a>.</p>
+		<div class="code" data-lang="html"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wpgenius/foldbox@2/dist/foldbox.min.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/wpgenius/foldbox@2/dist/foldbox.min.js"&gt;&lt;/script&gt;</code></pre></div>
+		<p><code>@2</code> follows the latest 2.x release; pin an exact version such as <code>@<span data-version></span></code> in production. Or download <code>foldbox.min.js</code> and <code>foldbox.min.css</code> from the <a href="https://github.com/wpgenius/foldbox/releases/latest">latest release</a> and host them yourself. The readable sources are in <a href="https://github.com/wpgenius/foldbox/tree/main/src"><code>src/</code></a>.</p>
 		<p>Or install it from npm and import it in your bundle:</p>
 		<div class="code" data-lang="bash"><pre><code>npm install foldbox</code></pre></div>
 		<div class="code" data-lang="js"><pre><code>import Foldbox from 'foldbox';
@@ -105,7 +105,7 @@ Foldbox.open( items, options );</code></pre></div>
 		{ src: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ' },
 		{ src: 'https://vimeo.com/1084537', thumb: 'vimeo-thumb.jpg' },
 	],
-	{ index: 0, origin: document.querySelector( '#cover' ) }
+	{ index: 0, origin: document.querySelector( '#cover' ), htmlCaptions: true } // The first caption is HTML.
 );</code></pre></div>
 
 		<h3 id="bind">Bind links</h3>
@@ -143,7 +143,7 @@ Foldbox.open( items, options );</code></pre></div>
 				<tr><td><code>poster</code></td><td>Poster image for videos.</td></tr>
 				<tr><td><code>start</code></td><td>YouTube or Vimeo start time in seconds. Read from the link when it has one (<code>?t=90</code>, <code>&amp;t=1m30s</code>, <code>#t=90s</code>).</td></tr>
 				<tr><td><code>alt</code></td><td>Alternative text for the image.</td></tr>
-				<tr><td><code>caption</code></td><td>Caption. Inserted as HTML unless <code>htmlCaptions</code> is <code>false</code>.</td></tr>
+				<tr><td><code>caption</code></td><td>Caption. Plain text, or HTML when <code>htmlCaptions</code> is <code>true</code>.</td></tr>
 				<tr><td><code>srcset</code></td><td>Responsive image candidates, e.g. <code>'photo-1024.jpg 1024w, photo-2048.jpg 2048w'</code>.</td></tr>
 				<tr><td><code>download</code></td><td>Download URL (e.g. the original file), or <code>false</code> to hide the button for this item.</td></tr>
 			</tbody>
@@ -175,7 +175,7 @@ Foldbox.open( items, options );</code></pre></div>
 				<tr><td><code>className</code></td><td><code>''</code></td><td>Extra class on the lightbox, e.g. for <a href="#custom-theme">your own theme</a>.</td></tr>
 				<tr><td><code>counter</code></td><td><code>true</code></td><td>Show "1 / 5".</td></tr>
 				<tr><td><code>captions</code></td><td><code>true</code></td><td>Show captions.</td></tr>
-				<tr><td><code>htmlCaptions</code></td><td><code>true</code></td><td>Insert captions as HTML. <code>false</code> shows plain text. <code>bind()</code> defaults to <code>false</code>.</td></tr>
+				<tr><td><code>htmlCaptions</code></td><td><code>false</code></td><td>Insert captions as HTML. Only for content you trust. <code>bind()</code> ignores <code>Foldbox.defaults.htmlCaptions</code> and needs it in its own options.</td></tr>
 				<tr><td><code>thumbnails</code></td><td><code>true</code></td><td>Show the thumbnail strip.</td></tr>
 				<tr><td><code>hideThumbsInFullscreen</code></td><td><code>false</code></td><td>Hide the strip in fullscreen.</td></tr>
 				<tr><td><code>zoom</code></td><td><code>true</code></td><td>Allow zooming images.</td></tr>
@@ -344,8 +344,9 @@ document.querySelectorAll( '[data-filter]' ).forEach( ( button ) =&gt; {
 } );</code></pre></div>
 
 		<h2 id="security">Captions and security</h2>
-		<p>With <code>Foldbox.open()</code>, captions are inserted as HTML so you can add headings and links. Escape anything that comes from users, or set <code>htmlCaptions: false</code> to show captions as plain text.</p>
-		<p><code>Foldbox.bind()</code> reads captions from page markup that other people (such as post authors) may control, so it shows them as plain text. Pass <code>htmlCaptions: true</code> only if you trust everyone who can edit that markup. Download links accept only <code>http(s)</code> and <code>blob:</code> URLs.</p>
+		<p>Captions are shown as plain text, so text from users is safe. To add headings or links, pass <code>htmlCaptions: true</code>; then captions are inserted as HTML, and you must escape anything that comes from users.</p>
+		<p>Upgrading from 1.x: in 1.x, <code>Foldbox.open()</code> inserted captions as HTML by default. If your captions contain HTML, pass <code>htmlCaptions: true</code>, or set <code>Foldbox.defaults.htmlCaptions = true</code> once.</p>
+		<p><code>Foldbox.bind()</code> reads captions from page markup that other people (such as post authors) may control, so it keeps them as plain text even when <code>Foldbox.defaults.htmlCaptions</code> is on. Pass <code>htmlCaptions: true</code> to <code>bind()</code> only if you trust everyone who can edit that markup. Download links accept only <code>http(s)</code> and <code>blob:</code> URLs.</p>
 
 		<h2 id="privacy">Privacy</h2>
 		<ul>

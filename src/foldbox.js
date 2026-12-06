@@ -45,7 +45,7 @@
 		className: '',
 		counter: true,
 		captions: true,
-		htmlCaptions: true, // false inserts captions as plain text. bind() defaults to false.
+		htmlCaptions: false, // Captions are plain text; true inserts them as HTML (trusted content only).
 		thumbnails: true,
 		hideThumbsInFullscreen: false,
 		zoom: true,
@@ -1740,7 +1740,8 @@
 		if ( ! rootEl ) {
 			return function () {};
 		}
-		// Captions come from page markup here, so treat them as text unless asked.
+		// Captions come from page markup here, so they stay text even when
+		// Foldbox.defaults.htmlCaptions is turned on; only the options can change that.
 		const opts = Object.assign( { selector: 'a[href]', htmlCaptions: false }, options || {} );
 		const handler = function ( event ) {
 			// Leave new-tab/window clicks (Ctrl, Cmd, Shift, middle button) to the browser.

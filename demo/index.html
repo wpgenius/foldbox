@@ -82,7 +82,7 @@
 		card.querySelector( 'img' ).src = album.cover;
 		card.querySelector( 'span' ).textContent = album.title + ' (' + album.items.length + ')';
 		card.querySelector( 'button' ).addEventListener( 'click', function () {
-			Foldbox.open( album.items, { origin: card.querySelector( 'img' ), download: true, theme: theme } );
+			Foldbox.open( album.items, { htmlCaptions: true, origin: card.querySelector( 'img' ), download: true, theme: theme } );
 		} );
 		grid.appendChild( card );
 	} );

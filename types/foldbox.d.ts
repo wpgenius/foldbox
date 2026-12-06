@@ -30,7 +30,7 @@ declare namespace Foldbox {
 		alt?: string;
 		/** Title of the YouTube or Vimeo player frame. Defaults to `alt`. */
 		title?: string;
-		/** Caption. Inserted as HTML unless `htmlCaptions` is `false`. */
+		/** Caption. Shown as plain text, or inserted as HTML when `htmlCaptions` is `true`. */
 		caption?: string;
 		/** Responsive image candidates, such as `'photo-1024.jpg 1024w, photo-2048.jpg 2048w'`. */
 		srcset?: string;
@@ -82,7 +82,7 @@ declare namespace Foldbox {
 		counter?: boolean;
 		/** Show captions. Default `true`. */
 		captions?: boolean;
-		/** Insert captions as HTML. Default `true` for `open()`, `false` for `bind()`. */
+		/** Insert captions as HTML. Only for trusted content: never pass user input as HTML. Default `false`. */
 		htmlCaptions?: boolean;
 		/** Show the thumbnail strip. Default `true`. */
 		thumbnails?: boolean;

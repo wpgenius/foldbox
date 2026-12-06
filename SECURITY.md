@@ -2,12 +2,12 @@
 
 ## Supported versions
 
-Security fixes go into the latest release only. Foldbox follows semantic versioning, so updating within 1.x is safe.
+Security fixes go into the latest release only. Foldbox follows semantic versioning, so updating within 2.x is safe.
 
 | Version | Supported |
 |---|---|
-| Latest 1.x | Yes |
-| Older | No |
+| Latest 2.x | Yes |
+| 1.x and older | No |
 
 ## Reporting a vulnerability
 
@@ -29,4 +29,4 @@ Please include:
 
 ## Scope
 
-Foldbox runs in the browser and inserts content you give it. With `Foldbox.open()`, captions are inserted as HTML by default, so a page that passes untrusted text as captions should escape it or set `htmlCaptions: false`; that's documented behaviour, not a vulnerability. `Foldbox.bind()` shows captions as plain text by default, and download links accept only http(s) and `blob:` URLs. A way around those defaults is a vulnerability. See [Captions and security](https://wpgenius.github.io/foldbox/docs.html#security) in the documentation.
+Foldbox runs in the browser and inserts content you give it. Captions are plain text by default. A page that turns on `htmlCaptions` and passes untrusted text as captions should escape it; that's documented behaviour, not a vulnerability. `Foldbox.bind()` keeps captions as plain text unless its own options turn HTML on, and download links accept only http(s) and `blob:` URLs. A way around those defaults is a vulnerability. See [Captions and security](https://wpgenius.github.io/foldbox/docs.html#security) in the documentation.
