@@ -39,6 +39,7 @@
 			btn.setAttribute( 'aria-label', 'Open album: ' + album.title );
 			btn.addEventListener( 'click', function () {
 				window.Foldbox.open( album.items, {
+					htmlCaptions: true, // The demo captions are our own HTML.
 					origin: btn.querySelector( 'img' ),
 					theme: window.FoldboxSite.lightboxTheme(),
 					download: true,
@@ -80,7 +81,7 @@
 			btn.querySelector( 'img' ).src = thumbs[ i ];
 			btn.querySelector( '.badge' ).textContent = labels[ i ];
 			btn.addEventListener( 'click', function () {
-				window.Foldbox.open( media, { index: i, origin: btn.querySelector( 'img' ), theme: window.FoldboxSite.lightboxTheme() } );
+				window.Foldbox.open( media, { htmlCaptions: true, index: i, origin: btn.querySelector( 'img' ), theme: window.FoldboxSite.lightboxTheme() } );
 			} );
 			mediaRow.appendChild( btn );
 		} );
@@ -146,6 +147,7 @@
 			e.preventDefault();
 			const opts = read();
 			opts.origin = document.getElementById( 'playground-open' );
+			opts.htmlCaptions = true; // The sample captions are our own HTML.
 			window.Foldbox.open( sample, opts );
 		} );
 		render();

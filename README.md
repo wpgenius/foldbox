@@ -47,11 +47,11 @@ import 'foldbox/dist/foldbox.min.css';
 Or from the jsDelivr CDN:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wpgenius/foldbox@1/dist/foldbox.min.css">
-<script src="https://cdn.jsdelivr.net/gh/wpgenius/foldbox@1/dist/foldbox.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wpgenius/foldbox@2/dist/foldbox.min.css">
+<script src="https://cdn.jsdelivr.net/gh/wpgenius/foldbox@2/dist/foldbox.min.js"></script>
 ```
 
-`@1` follows the latest 1.x release; pin an exact version (such as `@1.2.0`) in production. Or download `foldbox.min.js` and `foldbox.min.css` from the [latest release](https://github.com/wpgenius/foldbox/releases/latest). Foldbox is a UMD module, so `require( 'foldbox' )` and AMD loaders work too.
+`@2` follows the latest 2.x release; pin an exact version (such as `@2.0.0`) in production. Or download `foldbox.min.js` and `foldbox.min.css` from the [latest release](https://github.com/wpgenius/foldbox/releases/latest). Foldbox is a UMD module, so `require( 'foldbox' )` and AMD loaders work too.
 
 ## Quick start
 
@@ -123,7 +123,11 @@ See [Themes and styling](https://wpgenius.github.io/foldbox/docs.html#themes) fo
 
 ## Captions and security
 
-`Foldbox.open()` inserts captions as HTML, so escape anything that comes from users (or pass `htmlCaptions: false`). `Foldbox.bind()` shows captions as plain text by default, because they come from page markup.
+Captions are shown as plain text. To use HTML in captions (headings, links), pass `htmlCaptions: true` to `Foldbox.open()`, and only with content you trust: never put user input into an HTML caption without escaping it. `Foldbox.bind()` keeps captions as text unless its own options say otherwise, because they come from page markup.
+
+### Upgrading from 1.x
+
+The only breaking change in 2.0 is that `Foldbox.open()` no longer inserts captions as HTML by default. If your captions contain HTML, pass `htmlCaptions: true`, or set it once for the whole page with `Foldbox.defaults.htmlCaptions = true`. The CDN link changes from `@1` to `@2`.
 
 ## Browser support
 
