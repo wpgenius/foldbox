@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0 – 2026-12-06
+
+### Changes
+- 2.0: treat captions as text by default in open() (#126)
+- Use WordPress Photo Directory photos and Blender films in the demos (#124)
+- Vimeo demo video no longer plays (#122)
+
 ## 1.4.2 – 2026-11-30
 
 ### Changes
