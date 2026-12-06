@@ -10,7 +10,6 @@ Dependency-free lightbox and filterable grid (`src/foldbox.js`, `src/foldbox.css
 - Site, docs, demo, CI and README-only changes make no release; changes to `site/**` redeploy Pages.
 - The `npm-publish.yml` workflow republishes an existing tag to npm if the release step failed.
 - Pages sometimes can't find its own artifact right after upload; `pages.yml` waits and retries once. If a run still fails, start a fresh run (`workflow_dispatch`); re-running the failed job finds two artifacts and fails again.
-- `gh` GraphQL calls (`gh pr checks`, some `gh pr` commands) time out now and then; `gh api` (REST) works. Check state before retrying anything that creates items.
 
 ## Public API
 
@@ -44,9 +43,4 @@ Other rules:
 - Photos are CC0 from the WordPress Photo Directory, loaded from `pd.w.org`. When you add a photographer, credit them in the README's "Photo and video credits" section. Don't go back to stock or placeholder services.
 - The demos use HTML captions, so their `Foldbox.open()` calls pass `htmlCaptions: true`.
 - To preview, serve `_site/` (after `npm run build && npm run site`) or the repo root (`demo/index.html`) over HTTP, not `file://`.
-- The Claude desktop app's built-in browser can't play some protected Vimeo videos that work in Chrome. Check video playback problems in a second browser before you blame Foldbox.
 - `demo/pr29-test.js` is an old copy of the library left from an earlier PR test, not used by anything.
-
-## Downstream
-
-wpgenius/coverfold (the Coverfold WordPress plugin) installs Foldbox from npm and copies it into the plugin with its `vendor:foldbox` script. After a release Coverfold needs, its package range must allow the new version (a major needs a manual bump) and the copy must be refreshed. Breaking changes need a matching change there.
