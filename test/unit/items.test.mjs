@@ -40,6 +40,9 @@ test( 'YouTube start times', () => {
 		assert.equal( item( src ).start, start, src );
 	}
 	assert.equal( item( { src: `https://youtu.be/${ ID }?t=90`, start: 12 } ).start, 12, 'an explicit start wins' );
+	assert.equal( item( { src: `https://youtu.be/${ ID }?t=90`, start: 0 } ).start, 0, 'an explicit 0 wins too' );
+	assert.equal( item( { src: 'https://vimeo.com/123456789#t=90s', start: 0 } ).start, 0, 'an explicit 0 wins on Vimeo' );
+	assert.equal( item( { src: `https://youtu.be/${ ID }?t=90`, start: null } ).start, 90, 'null counts as left out' );
 	assert.equal( item( { src: `https://youtu.be/${ ID }`, start: -5.7 } ).start, 0, 'negative starts become 0' );
 	assert.equal( item( { src: `https://youtu.be/${ ID }`, start: '30.9' } ).start, 30, 'starts are whole seconds' );
 } );

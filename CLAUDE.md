@@ -43,4 +43,3 @@ Other rules:
 - Photos are CC0 from the WordPress Photo Directory, loaded from `pd.w.org`. When you add a photographer, credit them in the README's "Photo and video credits" section. Don't go back to stock or placeholder services.
 - The demos use HTML captions, so their `Foldbox.open()` calls pass `htmlCaptions: true`.
 - To preview, serve `_site/` (after `npm run build && npm run site`) or the repo root (`demo/index.html`) over HTTP, not `file://`.
-- `demo/pr29-test.js` is an old copy of the library left from an earlier PR test, not used by anything.

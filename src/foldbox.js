@@ -278,7 +278,9 @@
 		}
 		// Start time from the link: ?t=90, &t=1m30s, ?start=90 or Vimeo's #t=90s.
 		if ( item.type === 'youtube' || item.type === 'vimeo' ) {
-			if ( ! item.start && ( m = src.match( /[?&#](?:t|start)=([\dhms]+)/ ) ) ) {
+			// An explicit start wins, 0 included.
+			const unset = item.start === undefined || item.start === null || item.start === '';
+			if ( unset && ( m = src.match( /[?&#](?:t|start)=([\dhms]+)/ ) ) ) {
 				item.start = seconds( m[ 1 ] );
 			}
 			item.start = Math.max( 0, Math.floor( Number( item.start ) || 0 ) );
@@ -1253,9 +1255,7 @@
 			this.stage.style.transform = '';
 			this.backdrop.style.opacity = '';
 			this.track.style.transition = '';
-			if ( this.options.animation !== 'fade' ) {
-				this.track.style.transform = 'translate3d(' + -this.index * 100 + '%,0,0)';
-			}
+			this.track.style.transform = this.options.animation === 'fade' ? '' : 'translate3d(' + -this.index * 100 + '%,0,0)';
 		},
 
 		/* Keyboard ------------------------------------------------------ */
