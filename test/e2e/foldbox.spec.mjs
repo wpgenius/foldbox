@@ -260,6 +260,30 @@ test.describe( 'API and gestures', () => {
 		expect( index ).toBe( 0 );
 	} );
 
+	for ( const animation of [ 'fade', 'slide' ] ) {
+		test( `a pinch that starts during a swipe puts the slide back (${ animation })`, async ( { page } ) => {
+			await page.goto( '/' );
+			const [ dragged, pinched ] = await page.evaluate( ( [ list, a ] ) => {
+				const lb = Foldbox.open( list, { animation: a, speed: 0 } );
+				const stage = document.querySelector( '.foldbox__stage' );
+				const track = document.querySelector( '.foldbox__track' );
+				const send = ( type, id, x ) =>
+					( type === 'pointerdown' ? stage : window ).dispatchEvent(
+						new PointerEvent( type, { pointerId: id, clientX: x, clientY: 300, button: 0, buttons: 1, bubbles: true } )
+					);
+				send( 'pointerdown', 11, 400 );
+				send( 'pointermove', 11, 340 );
+				const during = track.style.transform;
+				send( 'pointerdown', 12, 500 );
+				const after = track.style.transform;
+				lb.close( true );
+				return [ during, after ];
+			}, [ items, animation ] );
+			expect( dragged ).toContain( '60px' );
+			expect( pinched ).not.toContain( '60px' );
+		} );
+	}
+
 	test( 'goTo rounds the index and ignores non-numbers', async ( { page } ) => {
 		await page.goto( '/' );
 		const result = await page.evaluate( ( list ) => {
