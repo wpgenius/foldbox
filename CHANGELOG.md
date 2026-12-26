@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.1 – 2026-12-26
+
+### Changes
+- Remove the unused demo/pr29-test.js (#134)
+- Slides stay shifted in fade mode when a pinch starts during a swipe (#133)
+- start: 0 can't override the start time in a video link (#132)
+- Keep CLAUDE.md to this repository's own instructions (#130)
+- Add a CLAUDE.md with repo notes for Claude Code (#128)
+
 ## 2.0.0 – 2026-12-06
 
 ### Changes
